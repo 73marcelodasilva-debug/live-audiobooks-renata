@@ -1,0 +1,19 @@
+{
+  "name": "live-audiobooks-renata-pialarissi",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "@stripe/stripe-js": "2.0.0",
+    "next": "16.2.3",
+    "next-auth": "^4.24.14",
+    "react": "19.0.0",
+    "react-dom": "19.0.0",
+    "stripe": "22.0.1"
+  }
+}
