@@ -1,6 +1,29 @@
 # 🚀 Guia Rápido de Deploy - repialarissi.com
 
-## ✅ Passo 1: Criar repositório no GitHub (2 minutos)
+## ⚡ OPÇÃO 1: Deploy Automático (Mais Fácil)
+
+Execute o script automático:
+
+```bash
+cd '/Users/marcelosilva/Documents/1. Marcelo Silva/APP IA'
+./deploy.sh
+```
+
+O script vai:
+- ✅ Verificar se tudo está configurado
+- ✅ Criar/fazer push para GitHub (pede link do repo)
+- ✅ Fazer deploy no Vercel automaticamente
+- ✅ Dar instruções para configurar domínio e variáveis
+
+## 📋 OPÇÃO 2: Deploy Manual (Passo a Passo)
+
+### ✅ Passo 1: Testar Localmente (Opcional)
+
+```bash
+./test-local.sh
+```
+
+### ✅ Passo 2: Criar repositório no GitHub (2 minutos)
 
 1. Acesse https://github.com/new
 2. Nome: `live-audiobooks-renata`
@@ -9,9 +32,7 @@
 5. Clique em "Create repository"
 6. **NÃO** clique em nada, apenas copie o link do repositório
 
-## ✅ Passo 2: Fazer Push (1 minuto)
-
-Copie e cole estes comandos no terminal (atualize com o seu usuário GitHub):
+### ✅ Passo 3: Fazer Push (1 minuto)
 
 ```bash
 cd '/Users/marcelosilva/Documents/1. Marcelo Silva/APP IA'
@@ -22,7 +43,7 @@ git push -u origin main
 
 Substitua `SEU_USUARIO` pelo seu usuário do GitHub.
 
-## ✅ Passo 3: Deploy no Vercel (2 minutos)
+### ✅ Passo 4: Deploy no Vercel (2 minutos)
 
 1. Acesse https://vercel.com
 2. Clique em "New Project"
@@ -32,7 +53,7 @@ Substitua `SEU_USUARIO` pelo seu usuário do GitHub.
 6. Clique em "Import"
 7. Clique em "Deploy"
 
-## ✅ Passo 4: Configurar Domínio (5 minutos)
+### ✅ Passo 5: Configurar Domínio (5 minutos)
 
 No Vercel, após o deploy:
 
@@ -46,7 +67,7 @@ No Vercel, após o deploy:
 - Clique em "Edit" e configura um domínio `.vercel.app` automaticamente
 - Depois pode mudar para `repialarissi.com`
 
-## ✅ Passo 5: Adicionar Variáveis de Ambiente (2 minutos)
+### ✅ Passo 6: Adicionar Variáveis de Ambiente (2 minutos)
 
 No Vercel, vá para "Settings" → "Environment Variables" e adicione:
 
