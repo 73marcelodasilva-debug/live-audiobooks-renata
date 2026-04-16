@@ -44,7 +44,22 @@ echo ""
 
 # Verificar se já tem remote
 if git remote get-url origin > /dev/null 2>&1; then
-    echo "✅ Remote 'origin' já configurado: $(git remote get-url origin)"
+    CURRENT_REMOTE=$(git remote get-url origin)
+    echo "✅ Remote 'origin' já configurado: $CURRENT_REMOTE"
+
+    if [[ "$CURRENT_REMOTE" == *"SEU_USUARIO"* || "$CURRENT_REMOTE" == *"github.com/SEU_USUARIO"* || "$CURRENT_REMOTE" == *"live-audiobooks-renata.git"* ]]; then
+        echo ""
+        echo "⚠️  O remote atual parece ser um placeholder ou não está configurado corretamente."
+        read -p "🔗 Insira o link real do repositório GitHub: " GITHUB_URL
+
+        if [ -z "$GITHUB_URL" ]; then
+            echo "❌ Link não fornecido. Saindo..."
+            exit 1
+        fi
+
+        git remote set-url origin "$GITHUB_URL"
+        echo "✅ Remote atualizado: $GITHUB_URL"
+    fi
 else
     echo "❌ Remote 'origin' não configurado!"
     echo ""

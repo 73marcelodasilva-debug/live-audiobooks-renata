@@ -10,10 +10,20 @@
   },
   "dependencies": {
     "@stripe/stripe-js": "2.0.0",
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^17.4.2",
+    "jsonwebtoken": "^9.0.3",
     "next": "16.2.3",
     "next-auth": "^4.24.14",
     "react": "19.0.0",
     "react-dom": "19.0.0",
     "stripe": "22.0.1"
+  },
+  "devDependencies": {
+    "@prisma/client": "5.15.0",
+    "@types/node": "25.6.0",
+    "@types/react": "19.2.14",
+    "prisma": "5.15.0",
+    "typescript": "6.0.2"
   }
 }

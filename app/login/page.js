@@ -1,9 +1,30 @@
 'use client';
 
-import { useEffect, useState, Suspense } from 'react';
-import { useRouter, useSearchParams } from 'next/navigation';
-import { useSession, signIn } from 'next-auth/react';
+import { useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import Link from 'next/link';
+
+function getCurrentSession() {
+  if (typeof window === 'undefined') return null;
+  const token = window.localStorage.getItem('rpToken');
+  const user = window.localStorage.getItem('rpUser');
+  if (token && user) {
+    return { token, user: JSON.parse(user) };
+  }
+  return null;
+}
+
+function setSession(token, user) {
+  if (typeof window === 'undefined') return;
+  window.localStorage.setItem('rpToken', token);
+  window.localStorage.setItem('rpUser', JSON.stringify(user));
+}
+
+function clearSession() {
+  if (typeof window === 'undefined') return;
+  window.localStorage.removeItem('rpToken');
+  window.localStorage.removeItem('rpUser');
+}
 
 function LoginContent() {
   const [email, setEmail] = useState('');
@@ -11,19 +32,21 @@ function LoginContent() {
   const [message, setMessage] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
-  const { data: session } = useSession();
-  const searchParams = useSearchParams();
 
   useEffect(() => {
+    const session = getCurrentSession();
     if (session) {
       router.replace('/dashboard');
+      return;
     }
 
-    const error = searchParams.get('error');
-    if (error === 'CredentialsSignin') {
-      setMessage('E-mail ou senha inválidos.');
+    if (typeof window !== 'undefined') {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('registered') === 'true') {
+        setMessage('Cadastro realizado com sucesso. Faça login agora.');
+      }
     }
-  }, [session, router, searchParams]);
+  }, [router]);
 
   const handleSubmit = async (event) => {
     event.preventDefault();
@@ -34,19 +57,27 @@ function LoginContent() {
     }
 
     setIsLoading(true);
+    setMessage('');
 
-    const result = await signIn('credentials', {
-      email,
-      password,
-      redirect: false,
-    });
+    try {
+      const response = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password }),
+      });
 
-    setIsLoading(false);
+      const data = await response.json();
 
-    if (result?.ok) {
-      router.push('/dashboard');
-    } else {
-      setMessage(result?.error || 'Erro ao fazer login.');
+      if (response.ok) {
+        setSession(data.token, data.user);
+        router.push('/dashboard');
+      } else {
+        setMessage(data.error || 'Erro ao fazer login.');
+      }
+    } catch (error) {
+      setMessage('Erro de conexão. Tente novamente.');
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -60,6 +91,7 @@ function LoginContent() {
             value={email}
             onChange={(event) => setEmail(event.target.value)}
             placeholder="seu@email.com"
+            required
           />
         </label>
 
@@ -70,6 +102,7 @@ function LoginContent() {
             value={password}
             onChange={(event) => setPassword(event.target.value)}
             placeholder="********"
+            required
           />
         </label>
 
@@ -80,8 +113,8 @@ function LoginContent() {
 
       {message && <p className="form-message">{message}</p>}
 
-      <p style={{ color: 'var(--muted)', fontSize: '0.9rem', marginTop: '1.5rem' }}>
-        <strong>Demo:</strong> Use demo@renatapialarissi.com / demo123
+      <p style={{ color: 'var(--muted)', marginTop: '1rem' }}>
+        Ainda não tem conta? <Link href="/cadastro">Cadastre-se aqui</Link>
       </p>
     </>
   );
@@ -101,9 +134,7 @@ export default function LoginPage() {
             Entre com seu e-mail e senha para acessar o conteúdo comercial e suas compras de audiobooks.
           </p>
 
-          <Suspense fallback={<p>Carregando...</p>}>
-            <LoginContent />
-          </Suspense>
+          <LoginContent />
 
           <Link href="/" className="btn btn-secondary">
             Voltar para o início
